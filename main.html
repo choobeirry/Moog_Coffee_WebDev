@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>What to add to the menu?</title>
+		<link rel="stylesheet" href="styles.css">
+		<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	</head>
+
+	<body>
+
+		
+		Drink Name:
+		<input id='drink_name' type='text' placeholder='answer'>
+
+		Sizes Available:
+		<input id='size_available' type='text' placeholder='answer'>
+
+		Flavor:
+		<input id='flavor' type='text' placeholder='answer'>	
+
+		Price:
+		<input id='price' type='text' placeholder='answer'>
+		
+
+
+
+		<button type="button" onclick="clickButton( document.getElementById('drink_name').value, document.getElementById('size_available').value,  document.getElementById('flavor').value,  document.getElementById('price').value)">Submit</button>
+
+		
+
+
+
+
+
+		<script>
+
+		const clickButton = (a,b,c,d) => {
+			const postData = {
+				drink_name:a,
+				size_available:b,
+				flavor:c,
+				price:d
+			};
+
+			const data = {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify(postData)
+			}
+	
+			async function fetchData() {
+				try {
+					const response = await fetch('http://127.0.0.1:8000/menu',data);
+					console.log(response)
+					if (response.data.status =='success') {
+						document.location.href = 'main.html';
+					} else {
+						throw new Error('Failed to fetch data');
+					}
+				} catch (error) {
+					console.error('Error:', error); 
+				}
+			}
+
+			fetchData()
+	
+		}
+
+		</script>
+	</body>
+</html>

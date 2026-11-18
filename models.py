@@ -1,21 +1,15 @@
 from queue import Full
-
+import hashlib
 from sqlmodel import Field , SQLModel
 
-class Account(SQLModel, table=True):
+class Users(SQLModel, table=True):
     user_id: int | None = Field(default=None, primary_key=True)
-    username: str
+    name: str
     password: str
 
-class Order(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    sir: str
-    course: str
-    year: str
-    gender: str
-    mandatory: str
-    naay_uni: str
-    crocs: str
-    coffee: str
-    adbms: str
+class Menu(SQLModel, table=True):
+    drink_id: int | None = Field(default=None, primary_key=True)
+    drink_name: str
+    size_available: str
+    flavor: str
+    price: float

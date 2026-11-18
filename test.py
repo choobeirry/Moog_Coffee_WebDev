@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from database import create_db_and_tables, engine
 from fastapi.middleware.cors import CORSMiddleware
 
-from models import Survey
+from models import Users, Menu
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -32,21 +32,56 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "Hi Sir"}
+    return {"message": "sir tabang"
+    ""}
 
 
-    
-@app.post("/survey")
-async def root(survey: Survey):
-    with Session(engine) as session:
-        session.add(survey)
-        session.commit()
-        session.refresh(survey)
-        return {"message": survey}
-    
-@app.get("/survey/{id}")
+@app.get("/users/{id}")
 async def read_employee(id):
     with Session(engine) as session:
         print(id,'--------------------------------------------------------------')
-        user = session.get(Survey, id)
+        user = session.get(Users, id)
         return {"message": user}
+    
+
+@app.post("/usersRegister")
+async def root(users  : Users):
+    with Session(engine) as session:
+        session.add(users)
+        session.commit()
+        session.refresh(users)
+        return {"message": users}
+    
+@app.post("/usersLogin")
+async def root(users  : Users):
+    with Session(engine) as session:
+
+        print()
+        statement = select(Users).where(Users.name == users.name).where(Users.password == users.password)
+        results = session.exec(statement)
+
+        # if(results)
+
+        # print('-----------------------------')
+        # print(Users.password , users.password)
+        # print('-----------------------------')
+
+        result = results.first()
+        print(result)
+
+        if (result == None):
+            return {"status":"failed"}
+
+
+        return {
+            "status":"success",
+            "data": result
+            }
+
+@app.post("/menu")
+async def root(menu  : Menu):
+    with Session(engine) as session:
+        session.add(menu)
+        session.commit()
+        session.refresh(menu)
+        return {"message": menu}
