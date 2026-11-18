@@ -3,7 +3,7 @@ from sqlmodel import Session , select
 from contextlib import asynccontextmanager
 from database import create_db_and_tables, engine
 from fastapi.middleware.cors import CORSMiddleware
-
+import hashlib
 from models import Users, Menu
 
 @asynccontextmanager
@@ -42,10 +42,13 @@ async def read_employee(id):
         print(id,'--------------------------------------------------------------')
         user = session.get(Users, id)
         return {"message": user}
-    
+ 
 
 @app.post("/usersRegister")
 async def root(users  : Users):
+    pwd = users.password
+    hashed = hashlib.sha256(pwd.encode()).hexdigest()
+    users.password = hashed
     with Session(engine) as session:
         session.add(users)
         session.commit()
@@ -54,10 +57,10 @@ async def root(users  : Users):
     
 @app.post("/usersLogin")
 async def root(users  : Users):
+    input_password = hashlib.sha256(users.password.encode()).hexdigest()
     with Session(engine) as session:
-
         print()
-        statement = select(Users).where(Users.name == users.name).where(Users.password == users.password)
+        statement = select(Users).where(Users.username == users.username).where(Users.password == input_password)
         results = session.exec(statement)
 
         # if(results)

@@ -10,22 +10,22 @@
 
 	
 		Username:
-		<input id='name' type='text' placeholder='answer'>
+		<input id='username' type='text' placeholder='answer'>
 
 		Password
-		<input id='password' type='text' placeholder='answer'>
+		<input id='password' type='password' placeholder='answer'>
 
 		
 
 
-		 <button type="button" onclick="clickButton( document.getElementById('name').value, document.getElementById('password').value)" >Submit</button>
+		 <button type="button" onclick="clickButton( document.getElementById('username').value, document.getElementById('password').value)" >Submit</button>
 
 		<script>
 
 		const clickButton = (a,b) => {
 			const postData = {
-				name:a,
-				password:b
+				username: a,
+				password: b
 			};
 
 			const data = {
